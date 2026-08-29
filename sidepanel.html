@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrowserMind</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brain-logo">🧠</div>
+        <div>
+          <h1>BrowserMind</h1>
+          <p>Your private second brain for the web</p>
+        </div>
+      </div>
+      <button id="trackingToggle" class="status-pill">● ON</button>
+    </header>
+
+    <nav class="view-nav" id="viewNav">
+      <button data-view="dashboard" class="active">🏠 Home</button>
+      <button data-view="memories">🧠 Memories</button>
+      <button data-view="timeline">🕒 Timeline</button>
+      <button data-view="topics">🏷 Topics</button>
+      <button data-view="sessions">🧭 Sessions</button>
+      <button data-view="collections">📚 Collections</button>
+      <button data-view="insights">📊 Insights</button>
+      <button data-view="settings">⚙ Privacy</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-row">
+          <div>
+            <div class="eyebrow">TODAY</div>
+            <h2 id="dashboardGreeting">Your web memory</h2>
+          </div>
+          <button class="icon-action" id="quickNoteBtn">＋ Quick Note</button>
+        </div>
+
+        <div class="stat-grid" id="dashboardStats"></div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Weekly activity</h3><span id="weeklyActivityLabel"></span></div>
+          <div class="bar-chart" id="weeklyBars"></div>
+        </section>
+
+        <section class="panel" id="resumePanel">
+          <div class="panel-head"><h3>Resume research</h3><span>Continue where you left off</span></div>
+          <div id="resumeSession"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>On this day</h3><span>Past memories</span></div>
+          <div id="onThisDay"></div>
+        </section>
+
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h3>Top topics</h3><span>This week</span></div>
+            <div id="dashboardTopics"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Top websites</h3><span>This week</span></div>
+            <div id="dashboardDomains"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Reading goal</h3><span id="goalLabel"></span></div>
+          <div class="progress-track"><div id="goalProgress" class="progress-fill"></div></div>
+          <p class="muted" id="goalText"></p>
+        </section>
+      </section>
+
+      <!-- MEMORIES -->
+      <section class="view" id="view-memories">
+        <div class="section-title-row"><div><div class="eyebrow">SEARCH</div><h2>Memory Library</h2></div><button class="icon-action" id="memoryQuickNoteBtn">＋ Note</button></div>
+
+        <section class="search-panel">
+          <input id="memorySearch" type="text" placeholder="TCP congestion last week, github, #exam...">
+          <div class="filter-row">
+            <select id="dateFilter">
+              <option value="all">Any time</option>
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="week">Last 7 days</option>
+              <option value="month">Last 30 days</option>
+            </select>
+            <select id="domainFilter"><option value="all">All websites</option></select>
+            <button id="favoriteFilter" class="filter-toggle">☆ Favorites</button>
+            <button id="pinnedFilter" class="filter-toggle">📌 Pinned</button>
+          </div>
+          <div class="search-actions"><button id="searchBtn" class="primary">🔎 Search</button><button id="resetSearchBtn">Reset</button></div>
+        </section>
+
+        <div class="result-meta"><span id="memoryResultTitle">Recent memories</span><span id="memoryResultCount">0</span></div>
+        <div id="memoryList"></div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section class="view" id="view-timeline">
+        <div class="section-title-row"><div><div class="eyebrow">CHRONOLOGY</div><h2>Timeline</h2></div></div>
+        <div class="segmented" id="timelineRange">
+          <button data-range="today">Today</button>
+          <button data-range="week" class="active">7 Days</button>
+          <button data-range="month">30 Days</button>
+          <button data-range="all">All</button>
+        </div>
+        <div id="timelineList" class="timeline"></div>
+      </section>
+
+      <!-- TOPICS -->
+      <section class="view" id="view-topics">
+        <div class="section-title-row"><div><div class="eyebrow">KNOWLEDGE MAP</div><h2>Topics</h2></div></div>
+        <div id="topicCards" class="topic-grid"></div>
+        <section class="panel">
+          <div class="panel-head"><h3>Memory graph</h3><span>Shared-topic relationships</span></div>
+          <div id="topicGraph" class="graph-wrap"></div>
+        </section>
+        <section class="panel hidden" id="topicDetailPanel">
+          <div class="panel-head"><h3 id="topicDetailTitle">Topic</h3><button id="closeTopicDetail" class="small-btn">Close</button></div>
+          <div id="topicDetailList"></div>
+        </section>
+      </section>
+
+      <!-- SESSIONS -->
+      <section class="view" id="view-sessions">
+        <div class="section-title-row"><div><div class="eyebrow">RESEARCH</div><h2>Research Sessions</h2></div></div>
+        <p class="muted">Pages visited close together are grouped into research sessions. Resume any session with one click.</p>
+        <div id="sessionList"></div>
+      </section>
+
+      <!-- COLLECTIONS -->
+      <section class="view" id="view-collections">
+        <div class="section-title-row"><div><div class="eyebrow">ORGANIZE</div><h2>Collections</h2></div><button id="newCollectionBtn" class="icon-action">＋ Collection</button></div>
+        <div id="collectionList" class="collection-grid"></div>
+        <section class="panel hidden" id="collectionDetailPanel">
+          <div class="panel-head"><h3 id="collectionDetailTitle">Collection</h3><button id="closeCollectionDetail" class="small-btn">Close</button></div>
+          <div id="collectionDetailList"></div>
+        </section>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section class="view" id="view-insights">
+        <div class="section-title-row"><div><div class="eyebrow">ANALYTICS</div><h2>Browsing Insights</h2></div></div>
+        <div class="stat-grid" id="insightStats"></div>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Activity heatmap</h3><span>Last 12 weeks</span></div>
+          <div id="heatmap" class="heatmap"></div>
+          <div class="heat-legend"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Weekly report</h3><span id="weeklyReportRange"></span></div>
+          <div id="weeklyReport"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Activity patterns</h3><span>Local statistics</span></div>
+          <div id="activityPatterns"></div>
+        </section>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="section-title-row"><div><div class="eyebrow">LOCAL-FIRST</div><h2>Privacy & Data</h2></div></div>
+
+        <section class="panel">
+          <div class="setting-row"><div><strong>Memory tracking</strong><p>Automatically remember readable webpages.</p></div><button id="settingsTrackingToggle" class="status-pill">● ON</button></div>
+          <div class="setting-row"><div><strong>Weekly reading goal</strong><p>Useful pages you want to remember per week.</p></div><input id="weeklyGoalInput" class="small-input" type="number" min="1" max="500"></div>
+          <div class="setting-row"><div><strong>Research session gap</strong><p>Start a new session after this many idle minutes.</p></div><input id="sessionGapInput" class="small-input" type="number" min="5" max="180"></div>
+          <div class="setting-row"><div><strong>Auto-delete</strong><p>Favorites and pinned memories are always kept.</p></div><select id="retentionSelect"><option value="0">Never</option><option value="30">After 30 days</option><option value="90">After 90 days</option><option value="180">After 180 days</option></select></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Never remember these websites</h3><span>One domain per line</span></div>
+          <textarea id="excludedDomainsInput" rows="6" placeholder="bank.example.com\naccounts.example.com"></textarea>
+          <button id="savePrivacyBtn" class="primary full">Save privacy settings</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3>Backup & maintenance</h3><span>Your data stays local</span></div>
+          <div class="button-grid">
+            <button id="exportBtn">⬇ Export backup</button>
+            <button id="importBtn">⬆ Import backup</button>
+            <button id="cleanDuplicatesBtn">🧹 Clean duplicates</button>
+            <button id="deleteTodayBtn">🗑 Delete today</button>
+            <button id="deleteWeekBtn">🗑 Delete last 7 days</button>
+            <button id="deleteAllBtn" class="danger">⚠ Delete everything</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </section>
+
+        <section class="panel privacy-note">
+          <strong>🔒 Local-first by design</strong>
+          <p>BrowserMind does not use an external AI model or send your browsing memory to a server. Summaries, tags, search, topics and statistics are generated inside the extension.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- MEMORY EDIT MODAL -->
+  <div class="modal hidden" id="memoryModal">
+    <div class="modal-backdrop" data-close-modal="memoryModal"></div>
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">MEMORY</div><h3 id="memoryModalTitle">Edit memory</h3></div><button class="close-btn" data-close-modal="memoryModal">✕</button></div>
+      <label>Personal note</label>
+      <textarea id="memoryNoteInput" rows="5" placeholder="Why is this useful?"></textarea>
+      <label>Tags <span class="muted">comma separated</span></label>
+      <input id="memoryTagsInput" type="text" placeholder="networking, exam, tcp">
+      <label>Collections</label>
+      <div id="memoryCollectionChecks" class="check-list"></div>
+      <div class="modal-actions"><button data-close-modal="memoryModal">Cancel</button><button id="saveMemoryEditBtn" class="primary">Save</button></div>
+    </div>
+  </div>
+
+  <!-- COLLECTION MODAL -->
+  <div class="modal hidden" id="collectionModal">
+    <div class="modal-backdrop" data-close-modal="collectionModal"></div>
+    <div class="modal-card small-modal">
+      <div class="modal-head"><div><div class="eyebrow">COLLECTION</div><h3>New collection</h3></div><button class="close-btn" data-close-modal="collectionModal">✕</button></div>
+      <label>Name</label><input id="collectionNameInput" type="text" placeholder="Chrome Extension Project">
+      <label>Description</label><textarea id="collectionDescriptionInput" rows="3" placeholder="Optional description"></textarea>
+      <div class="modal-actions"><button data-close-modal="collectionModal">Cancel</button><button id="createCollectionBtn" class="primary">Create</button></div>
+    </div>
+  </div>
+
+  <!-- QUICK NOTE MODAL -->
+  <div class="modal hidden" id="quickNoteModal">
+    <div class="modal-backdrop" data-close-modal="quickNoteModal"></div>
+    <div class="modal-card small-modal">
+      <div class="modal-head"><div><div class="eyebrow">QUICK MEMORY</div><h3>Add a note</h3></div><button class="close-btn" data-close-modal="quickNoteModal">✕</button></div>
+      <label>Title</label><input id="quickNoteTitle" type="text" placeholder="Idea to revisit">
+      <label>Note</label><textarea id="quickNoteText" rows="5" placeholder="Write anything you want BrowserMind to remember..."></textarea>
+      <label>Tags</label><input id="quickNoteTags" type="text" placeholder="idea, project">
+      <div class="modal-actions"><button data-close-modal="quickNoteModal">Cancel</button><button id="saveQuickNoteBtn" class="primary">Save memory</button></div>
+    </div>
+  </div>
+
+  <!-- RELATED MODAL -->
+  <div class="modal hidden" id="relatedModal">
+    <div class="modal-backdrop" data-close-modal="relatedModal"></div>
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">CONNECTIONS</div><h3 id="relatedModalTitle">Related memories</h3></div><button class="close-btn" data-close-modal="relatedModal">✕</button></div>
+      <div id="relatedList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

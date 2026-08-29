@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "BrowserMind",
+  "short_name": "BrowserMind",
+  "version": "0.4.2",
+  "minimum_chrome_version": "114",
+  "description": "A private local-first memory, timeline, topics and browsing insights system for Chrome.",
+  "permissions": [
+    "storage",
+    "history",
+    "sidePanel",
+    "favicon",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open BrowserMind"
+  }
+}
